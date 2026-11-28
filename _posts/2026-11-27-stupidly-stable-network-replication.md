@@ -174,6 +174,11 @@ This carried with it some difficulties. Testing packaged builds over Steam uncov
 
 To evaluate the state convergence and bandwidth consumption objectively without altering gameplay or replication behaviour, I implemented a passive instrumentation subsystem. This was built specifically for this study. Through console activation each game process, both on the host and connected clients, writes a separate CSV log recording and logging the State rows as well as the NETSTAT rows. The State rows are sampled every frame whenever the public state hash changed, logging the gamephase, active player ID, turn number and the center pile card count. The NETSTAT is instead sampled once per second per connection, recording ping, incoming/outgoing bandwidth and dropped packet counts.
 
+<figure>
+  <img src="/images/UENetworkEmulation.png" alt="Unreal Engine's Network Emulation settings panel in the editor, with fields for packet lag, lag variance, packet loss, ordering and duplication">
+  <figcaption>Unreal Engine 5.7s Network Emulation console, allowing in-editor adjustments to stresstest the architecture</figcaption>
+</figure>
+
 Using this I set up six test profiles defined by Unreal's Network Emulation console variables to simulate different connection issues during gameplay: PktLag, PktLagVariance, PktLoss, PktOrder, and PktDup. 
 
 Profile A: No emulation, the local baseline. Here I wanted to validate hash parity, propagation, delay, and idle/active bandwidth.
