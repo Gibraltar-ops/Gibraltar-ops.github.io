@@ -5,7 +5,6 @@ title: Dungeon Runner
 role: "Game designer, game programmer" 
 engine: SDL3
 languages: C++
-github_url: https://github.com/Gibraltar-ops/DungeonRunner
 project_type: "School project (Yrgo)"   
 team:
   Programmers: "Me, [Gustav Engelbrektsson](https://github.com/Klomne)"
