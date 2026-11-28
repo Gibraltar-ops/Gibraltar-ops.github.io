@@ -126,6 +126,11 @@ When a player drags a card onto the center pile, the drag component runs a local
 
 None of the server RPCs use Unreal's WithValidation keyword, which automatically kicks clients upon validation failure. Under 200ms latency, honest clients acting on slightly stale states may legitimately submit a move that became invalid milliseconds earlier. Instead, the Turn Manager responds with a soft Client\_ActionRejected RPC, smoothly returning the committed card to the player's hand, backed by a 3-second client-side timeout fallback. Similarly, turn timers replicate only the server time and countdown, while the server grants a timeout grace buffer behind the visual deadline. This allows last-second plays to survive any potential network jitter. 
 
+<figure>
+  <img src="/images/actionlifecycle.svg" alt="Flow diagram of a card play: the client pre-checks the move locally, the server validates it, and the result is either a soft rejection back to the client or a state change replicated to all players">
+  <figcaption>Lifecycle of a card play, from local client-side pre-check and server validation to soft rejection or state replication based on the server's single source of truth</figcaption>
+</figure>
+
 In the inter-round shop, live auctions prevent double-charging during simultaneous bids by requiring clients to pass the ExpectedBid while deducting active bids via the amount of reserved gold. 
 
 Because the game and player state replicate on independent actor channels, clients frequently receive updates out of order during packet loss and jitter. During development this caused cards to pop into a player's hand before the flight animation had started, and animations to trigger before the center pile array updated. Instead of fighting the transport layer to enforce ordering across actors, the client was redesigned around independent receivers: 
