@@ -663,6 +663,27 @@ a.logo {
     margin-top: 0.5rem;
 }
 
+/* Wide figure: diagrams and charts break out of the 696 px text column (up to 1000 px)
+   so the text inside them stays readable. The body text keeps its narrow column.
+   margin-left pulls the figure left by half of the extra width, which keeps it centred;
+   100vw - 4rem keeps a 2rem gap to each screen edge so it never causes sideways scrolling. */
+/* Browsers give <figure> 40 px side margins by default; use the full column instead. */
+.post-content figure {
+    margin-left: 0;
+    margin-right: 0;
+}
+
+.post-content figure.figure-wide {
+    width: min(1000px, calc(100vw - 4rem));
+    max-width: none;
+    margin-left: calc(50% - min(500px, 50vw - 2rem));
+    margin-right: 0;
+}
+
+.post-content figure.figure-wide img {
+    width: 100%;
+}
+
 /* Two clips side by side (left/right comparison), stacked on small screens */
 .figure-pair-media {
     display: grid;

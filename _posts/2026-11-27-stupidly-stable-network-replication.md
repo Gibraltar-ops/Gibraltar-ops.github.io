@@ -69,7 +69,7 @@ To sync state and trigger actions across machines, Unreal relies on two primary 
 * Remote Procedure Calls (RPCs): Functions invoked on one machine and executed on another. Server RPCs travel from an owning client to the server, here used for player intent such as playing a card or an item, and client RPCs travel from the server to a specific owning client, such as rejecting an invalid move. NetMulticast RPCs broadcast from the server to all connected clients. RPCs are marked either Reliable or Unreliable. Reliable RPCs are guaranteed to arrive and execute in strict FIFO order per actor channel. However, if a packet is dropped, queueing RPCs on that actor must wait for retransmission. This is kinda like standing in line to get served at the bank. On the other hand, Unreliable RPCs are fire-and-forget. Dropped packets are never resent across the network, and the system ties together those packets that actually arrive, making them useful for continuous visual updates.   
 * Property Replication and RepNotify: Variables marked with Replicated or ReplicatedUsing are automatically synced from the server to clients. Unlike Reliable RPCs, property replication is eventually consistent. If a variable changes three times during a burst of packet loss, intermediate values may be skipped and only the latest value is guaranteed to converge. Replication can also be filtered per connection using various conditions. 
 
-<figure>
+<figure class="figure-wide">
   <img src="/images/RPCstyle.svg" alt="Diagram comparing how packets flow through Reliable RPCs, Unreliable RPCs and State Replication">
   <figcaption>Packet flow through Reliable, Unreliable RPCs and State Replication</figcaption>
 </figure>
@@ -95,7 +95,7 @@ Class 2 \- Authoritative State: Eventually consistent property replication, acti
 
 Class 3 \- Cosmetic Proxy Traffic: Frequency capped quantized Unreliable RPCs for social presence, allowing cosmetic updates to drop freely without ever blocking gameplay commands. 
 
-<figure>
+<figure class="figure-wide">
   <img src="/images/hybridclass.svg" alt="Diagram of the three network classes: Gameplay Intent as reliable server RPCs, Authoritative State as property replication with a ring buffer, and Cosmetic Proxy Traffic as unreliable RPCs">
   <figcaption>Overview of the hybrid three class networking systems</figcaption>
 </figure>
@@ -126,7 +126,7 @@ When a player drags a card onto the center pile, the drag component runs a local
 
 None of the server RPCs use Unreal's WithValidation keyword, which automatically kicks clients upon validation failure. Under 200ms latency, honest clients acting on slightly stale states may legitimately submit a move that became invalid milliseconds earlier. Instead, the Turn Manager responds with a soft Client\_ActionRejected RPC, smoothly returning the committed card to the player's hand, backed by a 3-second client-side timeout fallback. Similarly, turn timers replicate only the server time and countdown, while the server grants a timeout grace buffer behind the visual deadline. This allows last-second plays to survive any potential network jitter. 
 
-<figure>
+<figure class="figure-wide">
   <img src="/images/actionlifecycle.svg" alt="Flow diagram of a card play: the client pre-checks the move locally, the server validates it, and the result is either a soft rejection back to the client or a state change replicated to all players">
   <figcaption>Lifecycle of a card play, from local client-side pre-check and server validation to soft rejection or state replication based on the server's single source of truth</figcaption>
 </figure>
@@ -226,12 +226,12 @@ All profiles were run as 3-player sessions, with one listen-server host and two 
 | D: Extreme | 97.4–100% (37–38/38) | Yes | 295.4–298.0 ms / 1,356.0 ms | 2 | 632.8 ms / 1,473.9 ms | 1.81 / 2.81 KB/s | 499–533 / 556–590 |
 | E: Heaviest packet loss | 96.6% (28/29) | Yes | 296.4–302.4 ms / 9,118.4 ms | 6–7 | 582.0 ms / 799.3 ms | 1.75 / 3.12 KB/s | 916–952 / 1,181–1,203 |
 
-<figure>
+<figure class="figure-wide">
   <img src="/images/blog/stupidly-stable/measurements-ping.svg" alt="Bar chart of mean and max ping per profile. A: 21.4 / 34.2 ms. B: 496.4 / 625.6 ms. C: 725.5 / 1,074.2 ms. D: 632.8 / 1,473.9 ms. E: 582.0 / 799.3 ms.">
   <figcaption>Mean and max ping per profile</figcaption>
 </figure>
 
-<figure>
+<figure class="figure-wide">
   <img src="/images/blog/stupidly-stable/measurements-packets-lost.svg" alt="Bar chart of packets lost per client, download and upload. A and B: 0. C: 259–278 down, 352–389 up. D: 499–533 down, 556–590 up. E: 916–952 down, 1,181–1,203 up.">
   <figcaption>Packets lost per client, each bar is the midpoint of the two clients</figcaption>
 </figure>
@@ -243,7 +243,7 @@ All profiles were run as 3-player sessions, with one listen-server host and two 
 | Social replication off | Idle | 1.04 KB/s | 1.62 KB/s | – | – |
 | Social replication off | Playing | 1.08 KB/s | 1.61 KB/s | 9.1–20.9 ms | 100% (15/15) |
 
-<figure>
+<figure class="figure-wide">
   <img src="/images/blog/stupidly-stable/measurements-bandwidth-f.svg" alt="Bar chart of client bandwidth in Profile F with social replication on and off. Idle download 1.20 vs 1.04 KB/s, idle upload 1.77 vs 1.62, playing download 1.25 vs 1.08, playing upload 1.79 vs 1.61.">
   <figcaption>Client bandwidth in Profile F, with social replication on and off</figcaption>
 </figure>
