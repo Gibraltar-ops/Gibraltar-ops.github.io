@@ -17,7 +17,7 @@ media_alt: Hand muppets playing cards around a table in a train cabin
 
 ## About the Project
 
-Card Caboose is a 2–4 player multiplayer card game where you sit around a table in a train cabin as hand muppets and talk to each other over voice chat while you play. I was in charge of the network code, and instead of picking one network model I took the best parts from a few of them and put together my own hybrid. The hardest part was getting the turn manager to stay in sync over the network, and putting out all the fires that came with it.
+Card Caboose is a 2-4 player multiplayer card game where you sit around a table in a train cabin as hand muppets and talk to each other over voice chat while you play. I was in charge of the network code, and instead of picking one network model I took the best parts from a few of them and put together my own hybrid. The hardest part was getting the turn manager to stay in sync over the network, and putting out all the fires that came with it.
 
 ## What I did
 

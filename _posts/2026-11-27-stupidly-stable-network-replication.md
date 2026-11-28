@@ -139,7 +139,7 @@ Because the game and player state replicate on independent actor channels, clien
 * Listen-server parity. Because a listen-server host never triggers OnRep callbacks, every server state mutation ends with a NotifyStateChanged which calls a forced net update for remote clients while manually updating the game state and a new cardmove delegates locally on the host. 
 
 ```cpp
-// ACardGameState.cpp — Batching RepNotifies and maintaining listen-server parity
+// ACardGameState.cpp - Batching RepNotifies and maintaining listen-server parity
 void ACardGameState::OnRep_CardMoves()
 {
     bCardMovesDirty = true;
@@ -220,11 +220,11 @@ All profiles were run as 3-player sessions, with one listen-server host and two 
 
 | Profile | Matching state hashes | Same final state on all 3 | State delay (median / max) | Extra in-between states on clients | Ping (mean / max) | Bandwidth per client (down / up) | Packets lost (down / up) |
 |---|---|---|---|---|---|---|---|
-| A: Baseline | 100% (31/31) | Yes | 11.5–23.5 ms / 41.3 ms | 0 | 21.4 ms / 34.2 ms | 2.07 / 3.05 KB/s | 0 / 0 |
-| B: High latency | 100% (17/17) | Yes | 248.3–257.9 ms / 300.7 ms | 0 | 496.4 ms / 625.6 ms | 1.66 / 2.81 KB/s | 0 / 0 |
-| C: Lag, jitter and loss | 100% (30/30) | Yes | 346.2–351.3 ms / 1,951.5 ms | 2–4 | 725.5 ms / 1,074.2 ms | 1.44 / 2.85 KB/s | 259–278 / 352–389 |
-| D: Extreme | 97.4–100% (37–38/38) | Yes | 295.4–298.0 ms / 1,356.0 ms | 2 | 632.8 ms / 1,473.9 ms | 1.81 / 2.81 KB/s | 499–533 / 556–590 |
-| E: Heaviest packet loss | 96.6% (28/29) | Yes | 296.4–302.4 ms / 9,118.4 ms | 6–7 | 582.0 ms / 799.3 ms | 1.75 / 3.12 KB/s | 916–952 / 1,181–1,203 |
+| A: Baseline | 100% (31/31) | Yes | 11.5-23.5 ms / 41.3 ms | 0 | 21.4 ms / 34.2 ms | 2.07 / 3.05 KB/s | 0 / 0 |
+| B: High latency | 100% (17/17) | Yes | 248.3-257.9 ms / 300.7 ms | 0 | 496.4 ms / 625.6 ms | 1.66 / 2.81 KB/s | 0 / 0 |
+| C: Lag, jitter and loss | 100% (30/30) | Yes | 346.2-351.3 ms / 1,951.5 ms | 2-4 | 725.5 ms / 1,074.2 ms | 1.44 / 2.85 KB/s | 259-278 / 352-389 |
+| D: Extreme | 97.4-100% (37-38/38) | Yes | 295.4-298.0 ms / 1,356.0 ms | 2 | 632.8 ms / 1,473.9 ms | 1.81 / 2.81 KB/s | 499-533 / 556-590 |
+| E: Heaviest packet loss | 96.6% (28/29) | Yes | 296.4-302.4 ms / 9,118.4 ms | 6-7 | 582.0 ms / 799.3 ms | 1.75 / 3.12 KB/s | 916-952 / 1,181-1,203 |
 
 <figure class="figure-wide">
   <img src="/images/blog/stupidly-stable/measurements-ping.svg" alt="Bar chart of mean and max ping per profile. A: 21.4 / 34.2 ms. B: 496.4 / 625.6 ms. C: 725.5 / 1,074.2 ms. D: 632.8 / 1,473.9 ms. E: 582.0 / 799.3 ms.">
@@ -232,16 +232,16 @@ All profiles were run as 3-player sessions, with one listen-server host and two 
 </figure>
 
 <figure class="figure-wide">
-  <img src="/images/blog/stupidly-stable/measurements-packets-lost.svg" alt="Bar chart of packets lost per client, download and upload. A and B: 0. C: 259–278 down, 352–389 up. D: 499–533 down, 556–590 up. E: 916–952 down, 1,181–1,203 up.">
+  <img src="/images/blog/stupidly-stable/measurements-packets-lost.svg" alt="Bar chart of packets lost per client, download and upload. A and B: 0. C: 259-278 down, 352-389 up. D: 499-533 down, 556-590 up. E: 916-952 down, 1,181-1,203 up.">
   <figcaption>Packets lost per client, each bar is the midpoint of the two clients</figcaption>
 </figure>
 
 | Profile F | Activity | Client download | Client upload | State delay (median) | Matching state hashes |
 |---|---|---|---|---|---|
-| Social replication on | Idle | 1.20 KB/s | 1.77 KB/s | – | – |
-| Social replication on | Playing | 1.25 KB/s | 1.79 KB/s | 10.6–21.3 ms | 100% (10/10) |
-| Social replication off | Idle | 1.04 KB/s | 1.62 KB/s | – | – |
-| Social replication off | Playing | 1.08 KB/s | 1.61 KB/s | 9.1–20.9 ms | 100% (15/15) |
+| Social replication on | Idle | 1.20 KB/s | 1.77 KB/s | - | - |
+| Social replication on | Playing | 1.25 KB/s | 1.79 KB/s | 10.6-21.3 ms | 100% (10/10) |
+| Social replication off | Idle | 1.04 KB/s | 1.62 KB/s | - | - |
+| Social replication off | Playing | 1.08 KB/s | 1.61 KB/s | 9.1-20.9 ms | 100% (15/15) |
 
 <figure class="figure-wide">
   <img src="/images/blog/stupidly-stable/measurements-bandwidth-f.svg" alt="Bar chart of client bandwidth in Profile F with social replication on and off. Idle download 1.20 vs 1.04 KB/s, idle upload 1.77 vs 1.62, playing download 1.25 vs 1.08, playing upload 1.79 vs 1.61.">
@@ -252,9 +252,9 @@ The most important result is that every single run ended with the host and both 
 
 In Profile D and E the clients skipped one in-between state each, 1 out of 38 and 1 out of 29. This happened when two changes were made right after each other during heavy packet loss. Property replication simply delivered the latest state instead, and the clients never desynced. Had the game used pure event sourcing as its source of truth, that one skipped step would have broken the client for the rest of the match.
 
-Without packet loss, in Profile A, B and F, the clients logged zero extra in-between states. Once jitter and packet loss came in, in Profile C to E, they logged 2–7 short-lived states. These are the exact moments where the game state and the player state arrived in separate packets, before catching up with the host again.
+Without packet loss, in Profile A, B and F, the clients logged zero extra in-between states. Once jitter and packet loss came in, in Profile C to E, they logged 2-7 short-lived states. These are the exact moments where the game state and the player state arrived in separate packets, before catching up with the host again.
 
-Finally, the social proxy traffic only cost around 0.15–0.18 KB/s, which is roughly 8–14% of the total traffic. The time it took for state changes to reach the clients was basically the same with it turned on or off, 10.6–21.3 ms compared to 9.1–20.9 ms. So the Unreliable proxy traffic never got in the way of the gameplay.
+Finally, the social proxy traffic only cost around 0.15-0.18 KB/s, which is roughly 8-14% of the total traffic. The time it took for state changes to reach the clients was basically the same with it turned on or off, 10.6-21.3 ms compared to 9.1-20.9 ms. So the Unreliable proxy traffic never got in the way of the gameplay.
 
 ## Reflection
 
@@ -262,7 +262,7 @@ The initial thesis behind this game was that a turn-based game could avoid Unrea
 
 A pure RPC or event-sourced model would have been far too fragile to packet loss. If a single state-mutating event were to be dropped or arrive out of order, the client states would diverge permanently. Also, pure property replication lacked the discrete historical context required to animate sequentially. What made the game resilient was the three-class hybrid. Reliable RPCs for intent, replicated properties as the single source of truth, and a ring buffer for driving visual presentation. 
 
-The measurements backed this up. In Profile D and E the clients skipped an in-between state, and with jitter and packet loss they logged 2–7 short-lived states where the game state and the player state arrived separately. Even so, they still ended up on the exact same final state as the host every single time. With a pure RPC stream, those skipped steps would have made the clients diverge for good, which is exactly why eventual consistency through property replication was needed.
+The measurements backed this up. In Profile D and E the clients skipped an in-between state, and with jitter and packet loss they logged 2-7 short-lived states where the game state and the player state arrived separately. Even so, they still ended up on the exact same final state as the host every single time. With a pure RPC stream, those skipped steps would have made the clients diverge for good, which is exactly why eventual consistency through property replication was needed.
 
 Combining the replication with animation events brought a significant tax. Because Unreal provides no cross-actor delivery ordering between the game state and the player state, a large portion of the client codebase exists only to absorb out-of-order updates. 
 

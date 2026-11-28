@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 440" width="760" height="440" role="img" aria-labelledby="t d" font-family="Inter, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">
 <title id="t">Packets lost per client</title>
-<desc id="d">Packets lost per client, download and upload, over the measured part of the match. Each bar is the midpoint of the two clients. A and B: 0. C: 259–278 down, 352–389 up. D: 499–533 down, 556–590 up. E: 916–952 down, 1,181–1,203 up.</desc>
+<desc id="d">Packets lost per client, download and upload, over the measured part of the match. Each bar is the midpoint of the two clients. A and B: 0. C: 259-278 down, 352-389 up. D: 499-533 down, 556-590 up. E: 916-952 down, 1,181-1,203 up.</desc>
 <rect width="760" height="440" fill="#121212"/>
 <text x="64" y="30" fill="#f4f4f4" font-size="19" font-weight="600">Packets lost per client</text>
 <rect x="64" y="45" width="12" height="12" rx="3" fill="#3987e5"/>
