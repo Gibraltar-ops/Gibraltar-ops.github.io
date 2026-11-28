@@ -663,6 +663,22 @@ a.logo {
     margin-top: 0.5rem;
 }
 
+/* Two clips side by side (left/right comparison), stacked on small screens */
+.figure-pair-media {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+    align-items: start;
+}
+
+.post-content .figure-pair-media video {
+    width: 100%;
+}
+
+.post-content figcaption p {
+    margin: 0 0 0.5rem;
+}
+
 .post-content blockquote {
     border-left: 3px solid var(--accent-color);
     padding: 0.5rem 1rem;
@@ -751,6 +767,11 @@ a.logo {
    WCAG 1.4.10 Reflow: all content must fit at 320 px width without sideways scrolling.
    The nav wraps under the logo instead of running off-screen. */
 @media (max-width: 600px) {
+    /* Side-by-side clips stack on top of each other */
+    .figure-pair-media {
+        grid-template-columns: 1fr;
+    }
+
     /* About + skills stack on top of each other */
     .about-section {
         grid-template-columns: 1fr;

@@ -191,6 +191,17 @@ Profile D: extreme lag, PktLoss and PktOrder. This profile wants to pinpoint the
 
 Profile E: The heaviest packet loss I could throw at it, with around 1,000 dropped packets in 96 seconds. Disconnecting and rejoining was tested separately over Steam on different machines, since all players in a local PIE session share the same UniqueNetID and the logs can't tell them apart.
 
+<figure class="figure-pair">
+  <div class="figure-pair-media">
+    <video src="/images/blog_incorrectrejoin.mp4" autoplay muted loop playsinline preload="metadata" aria-label="Before the fix: a player rejoins the match but the seating is not restored correctly"></video>
+    <video src="/images/blog_correctrejoin.mp4" autoplay muted loop playsinline preload="metadata" aria-label="After the fix: a player rejoins the match in their original seat with their card hand intact"></video>
+  </div>
+  <figcaption>
+    <p>Initially, the rejoin feature did not take into account which seat your player character sat upon, which complicated things. This proved to be quite an issue until I managed to lock into the seating to show correct status.</p>
+    <p>If a client drops during the match, the game will give the player a 60s grace period without kicking the player and freeing up the seat, and the player can rejoin with their pre-disconnect cardhand intact.</p>
+  </figcaption>
+</figure>
+
 Profile F: Two sessions back to back, one with the social proxy components turned on and one with them turned off. This profile is aimed at measuring the bandwidth share of social proxy traffic and its potential impact on gameplay latency.
 
 ### What the measurements showed
