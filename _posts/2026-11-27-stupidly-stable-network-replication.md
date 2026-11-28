@@ -95,7 +95,10 @@ Class 2 \- Authoritative State: Eventually consistent property replication, acti
 
 Class 3 \- Cosmetic Proxy Traffic: Frequency capped quantized Unreliable RPCs for social presence, allowing cosmetic updates to drop freely without ever blocking gameplay commands. 
 
-<!-- TODO media: Arkitektturdiagram för att beskriva de tre olika nätverksklasserna. -->
+<figure>
+  <img src="/images/hybridclass.svg" alt="Diagram of the three network classes: Gameplay Intent as reliable server RPCs, Authoritative State as property replication with a ring buffer, and Cosmetic Proxy Traffic as unreliable RPCs">
+  <figcaption>Overview of the hybrid three class networking systems</figcaption>
+</figure>
 
 ## The Process
 
