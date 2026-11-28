@@ -168,6 +168,11 @@ void ACardGameState::NotifyStateChanged()
 
 Social presence runs across three Unreliable proxy components with the SkipOwner condition. Hand IK, head rotation and morph target replication. Because Unreliable packets never trigger retransmissions, continuous proxy traffic cannot cause head-of-line blocking on RPCs that need to be Reliable.
 
+<figure>
+  <video src="/images/MuppetMorphTargetPupil.mp4" autoplay muted loop playsinline preload="metadata" aria-label="Muppets turning their heads, tracking the speaker with their pupils and moving their mouths while talking"></video>
+  <figcaption>Example on the cosmetic traffic sent across the network: Head rotation, other-muppet pupil tracking (based on who speaks the loudest and the longest) and morph targets animating the player characters mouths when they speak</figcaption>
+</figure>
+
 This carried with it some difficulties. Testing packaged builds over Steam uncovered an audio-thread crash during seamless travel. The root cause was two things: Unreal's VOIP listener components lack an owning actor and outlive the EndPlay function during the level teardown, and the listen server host always arrived in the match level first. When it did so, it activated voice channels when the remote clients were still inside the transition map, causing the program to crash. This was solved through suppressing voice activation until all client controllers reported to the listen server that their client had completely loaded into the world. 
 
 ## Results
