@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 440" width="760" height="440" role="img" aria-labelledby="t d" font-family="Inter, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">
+<title id="t">Ping per profile</title>
+<desc id="d">Mean and max ping in milliseconds. A: 21.4 / 34.2. B: 496.4 / 625.6. C: 725.5 / 1,074.2. D: 632.8 / 1,473.9. E: 582.0 / 799.3.</desc>
+<rect width="760" height="440" fill="#121212"/>
+<text x="64" y="30" fill="#f4f4f4" font-size="19" font-weight="600">Ping per profile</text>
+<rect x="64" y="45" width="12" height="12" rx="3" fill="#3987e5"/>
+<text x="82" y="56" fill="#a8a8a8" font-size="14">Mean</text>
+<rect x="134.8" y="45" width="12" height="12" rx="3" fill="#d95926"/>
+<text x="152.8" y="56" fill="#a8a8a8" font-size="14">Max</text>
+<line x1="64" x2="736" y1="384" y2="384" stroke="#555555" stroke-width="1"/>
+<text x="54" y="389" fill="#a8a8a8" font-size="13" text-anchor="end">0</text>
+<line x1="64" x2="736" y1="307.5" y2="307.5" stroke="#2c2c2c" stroke-width="1"/>
+<text x="54" y="312.5" fill="#a8a8a8" font-size="13" text-anchor="end">400</text>
+<line x1="64" x2="736" y1="231" y2="231" stroke="#2c2c2c" stroke-width="1"/>
+<text x="54" y="236" fill="#a8a8a8" font-size="13" text-anchor="end">800</text>
+<line x1="64" x2="736" y1="154.5" y2="154.5" stroke="#2c2c2c" stroke-width="1"/>
+<text x="54" y="159.5" fill="#a8a8a8" font-size="13" text-anchor="end">1,200</text>
+<line x1="64" x2="736" y1="78" y2="78" stroke="#2c2c2c" stroke-width="1"/>
+<text x="54" y="83" fill="#a8a8a8" font-size="13" text-anchor="end">1,600</text>
+<text x="54" y="64" fill="#a8a8a8" font-size="13" text-anchor="end">ms</text>
+<path d="M106.19999999999999,384 V383.90725 Q106.19999999999999,379.90725 110.19999999999999,379.90725 H126.19999999999999 Q130.2,379.90725 130.2,383.90725 V384 Z" fill="#3987e5"/>
+<path d="M132.2,384 V381.45925 Q132.2,377.45925 136.2,377.45925 H152.2 Q156.2,377.45925 156.2,381.45925 V384 Z" fill="#d95926"/>
+<text x="131.2" y="408" fill="#f4f4f4" font-size="14" text-anchor="middle">A</text>
+<text x="131.2" y="426" fill="#a8a8a8" font-size="12" text-anchor="middle">Baseline</text>
+<path d="M240.60000000000002,384 V293.0635 Q240.60000000000002,289.0635 244.60000000000002,289.0635 H260.6 Q264.6,289.0635 264.6,293.0635 V384 Z" fill="#3987e5"/>
+<path d="M266.6,384 V268.354 Q266.6,264.354 270.6,264.354 H286.6 Q290.6,264.354 290.6,268.354 V384 Z" fill="#d95926"/>
+<text x="265.6" y="408" fill="#f4f4f4" font-size="14" text-anchor="middle">B</text>
+<text x="265.6" y="426" fill="#a8a8a8" font-size="12" text-anchor="middle">High latency</text>
+<path d="M375,384 V249.24812500000002 Q375,245.24812500000002 379,245.24812500000002 H395 Q399,245.24812500000002 399,249.24812500000002 V384 Z" fill="#3987e5"/>
+<path d="M401,384 V182.55925 Q401,178.55925 405,178.55925 H421 Q425,178.55925 425,182.55925 V384 Z" fill="#d95926"/>
+<text x="400" y="408" fill="#f4f4f4" font-size="14" text-anchor="middle">C</text>
+<text x="400" y="426" fill="#a8a8a8" font-size="12" text-anchor="middle">Lag, jitter, loss</text>
+<path d="M509.4000000000001,384 V266.97700000000003 Q509.4000000000001,262.97700000000003 513.4000000000001,262.97700000000003 H529.4000000000001 Q533.4000000000001,262.97700000000003 533.4000000000001,266.97700000000003 V384 Z" fill="#3987e5"/>
+<path d="M535.4000000000001,384 V106.116625 Q535.4000000000001,102.116625 539.4000000000001,102.116625 H555.4000000000001 Q559.4000000000001,102.116625 559.4000000000001,106.116625 V384 Z" fill="#d95926"/>
+<text x="534.4000000000001" y="408" fill="#f4f4f4" font-size="14" text-anchor="middle">D</text>
+<text x="534.4000000000001" y="426" fill="#a8a8a8" font-size="12" text-anchor="middle">Extreme</text>
+<path d="M643.8000000000001,384 V276.6925 Q643.8000000000001,272.6925 647.8000000000001,272.6925 H663.8000000000001 Q667.8000000000001,272.6925 667.8000000000001,276.6925 V384 Z" fill="#3987e5"/>
+<path d="M669.8000000000001,384 V235.13387500000002 Q669.8000000000001,231.13387500000002 673.8000000000001,231.13387500000002 H689.8000000000001 Q693.8000000000001,231.13387500000002 693.8000000000001,235.13387500000002 V384 Z" fill="#d95926"/>
+<text x="668.8000000000001" y="408" fill="#f4f4f4" font-size="14" text-anchor="middle">E</text>
+<text x="668.8000000000001" y="426" fill="#a8a8a8" font-size="12" text-anchor="middle">Heaviest loss</text>
+</svg>

@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 440" width="760" height="440" role="img" aria-labelledby="t d" font-family="Inter, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">
+<title id="t">Packets lost per client</title>
+<desc id="d">Packets lost per client, download and upload, over the measured part of the match. Each bar is the midpoint of the two clients. A and B: 0. C: 259–278 down, 352–389 up. D: 499–533 down, 556–590 up. E: 916–952 down, 1,181–1,203 up.</desc>
+<rect width="760" height="440" fill="#121212"/>
+<text x="64" y="30" fill="#f4f4f4" font-size="19" font-weight="600">Packets lost per client</text>
+<rect x="64" y="45" width="12" height="12" rx="3" fill="#3987e5"/>
+<text x="82" y="56" fill="#a8a8a8" font-size="14">Download</text>
+<rect x="163.6" y="45" width="12" height="12" rx="3" fill="#d95926"/>
+<text x="181.6" y="56" fill="#a8a8a8" font-size="14">Upload</text>
+<line x1="64" x2="736" y1="384" y2="384" stroke="#555555" stroke-width="1"/>
+<text x="54" y="389" fill="#a8a8a8" font-size="13" text-anchor="end">0</text>
+<line x1="64" x2="736" y1="307.5" y2="307.5" stroke="#2c2c2c" stroke-width="1"/>
+<text x="54" y="312.5" fill="#a8a8a8" font-size="13" text-anchor="end">400</text>
+<line x1="64" x2="736" y1="231" y2="231" stroke="#2c2c2c" stroke-width="1"/>
+<text x="54" y="236" fill="#a8a8a8" font-size="13" text-anchor="end">800</text>
+<line x1="64" x2="736" y1="154.5" y2="154.5" stroke="#2c2c2c" stroke-width="1"/>
+<text x="54" y="159.5" fill="#a8a8a8" font-size="13" text-anchor="end">1,200</text>
+<line x1="64" x2="736" y1="78" y2="78" stroke="#2c2c2c" stroke-width="1"/>
+<text x="54" y="83" fill="#a8a8a8" font-size="13" text-anchor="end">1,600</text>
+<text x="54" y="64" fill="#a8a8a8" font-size="13" text-anchor="end">packets</text>
+
+<text x="118.19999999999999" y="377" fill="#f4f4f4" font-size="12" text-anchor="middle">0</text>
+
+<text x="144.2" y="377" fill="#f4f4f4" font-size="12" text-anchor="middle">0</text>
+<text x="131.2" y="408" fill="#f4f4f4" font-size="14" text-anchor="middle">A</text>
+<text x="131.2" y="426" fill="#a8a8a8" font-size="12" text-anchor="middle">Baseline</text>
+
+<text x="252.60000000000002" y="377" fill="#f4f4f4" font-size="12" text-anchor="middle">0</text>
+
+<text x="278.6" y="377" fill="#f4f4f4" font-size="12" text-anchor="middle">0</text>
+<text x="265.6" y="408" fill="#f4f4f4" font-size="14" text-anchor="middle">B</text>
+<text x="265.6" y="426" fill="#a8a8a8" font-size="12" text-anchor="middle">High latency</text>
+<path d="M375,384 V336.649375 Q375,332.649375 379,332.649375 H395 Q399,332.649375 399,336.649375 V384 Z" fill="#3987e5"/>
+<path d="M401,384 V317.141875 Q401,313.141875 405,313.141875 H421 Q425,313.141875 425,317.141875 V384 Z" fill="#d95926"/>
+<text x="400" y="408" fill="#f4f4f4" font-size="14" text-anchor="middle">C</text>
+<text x="400" y="426" fill="#a8a8a8" font-size="12" text-anchor="middle">Lag, jitter, loss</text>
+<path d="M509.4000000000001,384 V289.315 Q509.4000000000001,285.315 513.4000000000001,285.315 H529.4000000000001 Q533.4000000000001,285.315 533.4000000000001,289.315 V384 Z" fill="#3987e5"/>
+<path d="M535.4000000000001,384 V278.41375 Q535.4000000000001,274.41375 539.4000000000001,274.41375 H555.4000000000001 Q559.4000000000001,274.41375 559.4000000000001,278.41375 V384 Z" fill="#d95926"/>
+<text x="534.4000000000001" y="408" fill="#f4f4f4" font-size="14" text-anchor="middle">D</text>
+<text x="534.4000000000001" y="426" fill="#a8a8a8" font-size="12" text-anchor="middle">Extreme</text>
+<path d="M643.8000000000001,384 V209.3725 Q643.8000000000001,205.3725 647.8000000000001,205.3725 H663.8000000000001 Q667.8000000000001,205.3725 667.8000000000001,209.3725 V384 Z" fill="#3987e5"/>
+<path d="M669.8000000000001,384 V160.03 Q669.8000000000001,156.03 673.8000000000001,156.03 H689.8000000000001 Q693.8000000000001,156.03 693.8000000000001,160.03 V384 Z" fill="#d95926"/>
+<text x="668.8000000000001" y="408" fill="#f4f4f4" font-size="14" text-anchor="middle">E</text>
+<text x="668.8000000000001" y="426" fill="#a8a8a8" font-size="12" text-anchor="middle">Heaviest loss</text>
+</svg>

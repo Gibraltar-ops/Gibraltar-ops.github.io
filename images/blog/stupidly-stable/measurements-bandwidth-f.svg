@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 440" width="760" height="440" role="img" aria-labelledby="t d" font-family="Inter, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">
+<title id="t">Profile F: client bandwidth with social replication on and off</title>
+<desc id="d">Client bandwidth in KB/s, social replication on vs off. Idle download 1.20 vs 1.04. Idle upload 1.77 vs 1.62. Playing download 1.25 vs 1.08. Playing upload 1.79 vs 1.61.</desc>
+<rect width="760" height="440" fill="#121212"/>
+<text x="64" y="30" fill="#f4f4f4" font-size="19" font-weight="600">Profile F: client bandwidth with social replication on and off</text>
+<rect x="64" y="45" width="12" height="12" rx="3" fill="#3987e5"/>
+<text x="82" y="56" fill="#a8a8a8" font-size="14">Social replication on</text>
+<rect x="257.20000000000005" y="45" width="12" height="12" rx="3" fill="#d95926"/>
+<text x="275.20000000000005" y="56" fill="#a8a8a8" font-size="14">Social replication off</text>
+<line x1="64" x2="736" y1="384" y2="384" stroke="#555555" stroke-width="1"/>
+<text x="54" y="389" fill="#a8a8a8" font-size="13" text-anchor="end">0.0</text>
+<line x1="64" x2="736" y1="307.5" y2="307.5" stroke="#2c2c2c" stroke-width="1"/>
+<text x="54" y="312.5" fill="#a8a8a8" font-size="13" text-anchor="end">0.5</text>
+<line x1="64" x2="736" y1="231" y2="231" stroke="#2c2c2c" stroke-width="1"/>
+<text x="54" y="236" fill="#a8a8a8" font-size="13" text-anchor="end">1.0</text>
+<line x1="64" x2="736" y1="154.5" y2="154.5" stroke="#2c2c2c" stroke-width="1"/>
+<text x="54" y="159.5" fill="#a8a8a8" font-size="13" text-anchor="end">1.5</text>
+<line x1="64" x2="736" y1="78" y2="78" stroke="#2c2c2c" stroke-width="1"/>
+<text x="54" y="83" fill="#a8a8a8" font-size="13" text-anchor="end">2.0</text>
+<text x="54" y="64" fill="#a8a8a8" font-size="13" text-anchor="end">KB/s</text>
+<path d="M123,384 V204.4 Q123,200.4 127,200.4 H143 Q147,200.4 147,204.4 V384 Z" fill="#3987e5"/>
+<text x="135" y="193.4" fill="#f4f4f4" font-size="12" text-anchor="middle">1.20</text>
+<path d="M149,384 V228.88 Q149,224.88 153,224.88 H169 Q173,224.88 173,228.88 V384 Z" fill="#d95926"/>
+<text x="161" y="217.88" fill="#f4f4f4" font-size="12" text-anchor="middle">1.04</text>
+<text x="148" y="408" fill="#f4f4f4" font-size="14" text-anchor="middle">Idle</text>
+<text x="148" y="426" fill="#a8a8a8" font-size="12" text-anchor="middle">download</text>
+<path d="M291,384 V117.19 Q291,113.19 295,113.19 H311 Q315,113.19 315,117.19 V384 Z" fill="#3987e5"/>
+<text x="303" y="106.19" fill="#f4f4f4" font-size="12" text-anchor="middle">1.77</text>
+<path d="M317,384 V140.14 Q317,136.14 321,136.14 H337 Q341,136.14 341,140.14 V384 Z" fill="#d95926"/>
+<text x="329" y="129.14" fill="#f4f4f4" font-size="12" text-anchor="middle">1.62</text>
+<text x="316" y="408" fill="#f4f4f4" font-size="14" text-anchor="middle">Idle</text>
+<text x="316" y="426" fill="#a8a8a8" font-size="12" text-anchor="middle">upload</text>
+<path d="M459,384 V196.75 Q459,192.75 463,192.75 H479 Q483,192.75 483,196.75 V384 Z" fill="#3987e5"/>
+<text x="471" y="185.75" fill="#f4f4f4" font-size="12" text-anchor="middle">1.25</text>
+<path d="M485,384 V222.76 Q485,218.76 489,218.76 H505 Q509,218.76 509,222.76 V384 Z" fill="#d95926"/>
+<text x="497" y="211.76" fill="#f4f4f4" font-size="12" text-anchor="middle">1.08</text>
+<text x="484" y="408" fill="#f4f4f4" font-size="14" text-anchor="middle">Playing</text>
+<text x="484" y="426" fill="#a8a8a8" font-size="12" text-anchor="middle">download</text>
+<path d="M627,384 V114.13 Q627,110.13 631,110.13 H647 Q651,110.13 651,114.13 V384 Z" fill="#3987e5"/>
+<text x="639" y="103.13" fill="#f4f4f4" font-size="12" text-anchor="middle">1.79</text>
+<path d="M653,384 V141.67 Q653,137.67 657,137.67 H673 Q677,137.67 677,141.67 V384 Z" fill="#d95926"/>
+<text x="665" y="130.67" fill="#f4f4f4" font-size="12" text-anchor="middle">1.61</text>
+<text x="652" y="408" fill="#f4f4f4" font-size="14" text-anchor="middle">Playing</text>
+<text x="652" y="426" fill="#a8a8a8" font-size="12" text-anchor="middle">upload</text>
+</svg>

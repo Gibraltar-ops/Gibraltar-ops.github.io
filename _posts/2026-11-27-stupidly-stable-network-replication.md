@@ -205,12 +205,27 @@ All profiles were run as 3-player sessions, with one listen-server host and two 
 | D: Extreme | 97.4–100% (37–38/38) | Yes | 295.4–298.0 ms / 1,356.0 ms | 2 | 632.8 ms / 1,473.9 ms | 1.81 / 2.81 KB/s | 499–533 / 556–590 |
 | E: Heaviest packet loss | 96.6% (28/29) | Yes | 296.4–302.4 ms / 9,118.4 ms | 6–7 | 582.0 ms / 799.3 ms | 1.75 / 3.12 KB/s | 916–952 / 1,181–1,203 |
 
+<figure>
+  <img src="/images/blog/stupidly-stable/measurements-ping.svg" alt="Bar chart of mean and max ping per profile. A: 21.4 / 34.2 ms. B: 496.4 / 625.6 ms. C: 725.5 / 1,074.2 ms. D: 632.8 / 1,473.9 ms. E: 582.0 / 799.3 ms.">
+  <figcaption>Mean and max ping per profile</figcaption>
+</figure>
+
+<figure>
+  <img src="/images/blog/stupidly-stable/measurements-packets-lost.svg" alt="Bar chart of packets lost per client, download and upload. A and B: 0. C: 259–278 down, 352–389 up. D: 499–533 down, 556–590 up. E: 916–952 down, 1,181–1,203 up.">
+  <figcaption>Packets lost per client, each bar is the midpoint of the two clients</figcaption>
+</figure>
+
 | Profile F | Activity | Client download | Client upload | State delay (median) | Matching state hashes |
 |---|---|---|---|---|---|
 | Social replication on | Idle | 1.20 KB/s | 1.77 KB/s | – | – |
 | Social replication on | Playing | 1.25 KB/s | 1.79 KB/s | 10.6–21.3 ms | 100% (10/10) |
 | Social replication off | Idle | 1.04 KB/s | 1.62 KB/s | – | – |
 | Social replication off | Playing | 1.08 KB/s | 1.61 KB/s | 9.1–20.9 ms | 100% (15/15) |
+
+<figure>
+  <img src="/images/blog/stupidly-stable/measurements-bandwidth-f.svg" alt="Bar chart of client bandwidth in Profile F with social replication on and off. Idle download 1.20 vs 1.04 KB/s, idle upload 1.77 vs 1.62, playing download 1.25 vs 1.08, playing upload 1.79 vs 1.61.">
+  <figcaption>Client bandwidth in Profile F, with social replication on and off</figcaption>
+</figure>
 
 The most important result is that every single run ended with the host and both clients on the exact same final state, even when the ping went up to almost 1.5 seconds and over 900 packets were dropped in a 96-second window. No session crashed or softlocked the turn loop.
 
