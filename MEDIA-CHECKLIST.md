@@ -52,7 +52,7 @@ Alla bilder behöver en **alt-text** som beskriver vad klippet visar (i front ma
 
 ## Dungeon Runner (SDL3, C++) – `projects/dungeonrunner.md`
 
-- [ ] `dungeonrunner_thumb.webp`
+- [x] `dungeonrunner_thumb.webp`
 - [ ] `dungeonrunner_gameplay.webp` – GIF: spelaren tar sig igenom en bana medan fienderna rör sig när du rör dig.
 - [ ] `dungeonrunner_chaser.webp` – GIF: A*-fienden som tar ett steg mot dig för varje steg du tar.
 - [ ] `dungeonrunner_rook.webp` – GIF: tornfienden, och hur du blockerar dess sikt för att ta dig förbi.
