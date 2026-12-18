@@ -494,7 +494,8 @@ a.logo {
     margin-bottom: 1.5rem;
 }
 
-.project-media img {
+.project-media img,
+.project-media video {
     width: 100%;
     height: auto;
     display: block;

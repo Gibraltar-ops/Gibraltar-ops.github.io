@@ -11,8 +11,8 @@ team:
 duration: "8 weeks, spring 2025"
 platform: "PC (Windows)"
 itch_url: https://yrgo.itch.io/lastkaj-0
-media: /images/lastkaj_gameplay.webp
-media_alt: Lastkaj 0 gameplay preview
+media: /images/lastkajclip.mp4
+media_alt: Gameplay clip from Lastkaj 0
 highlight:
   text: Juicing up VFX and animations.
   image: /images/lastkaj_highlight.webp

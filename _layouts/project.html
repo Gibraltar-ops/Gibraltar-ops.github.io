@@ -61,11 +61,15 @@ layout: default
     {% assign media_file = site.static_files | where: "path", page.media | first %}
     {% assign highlight_file = site.static_files | where: "path", page.highlight.image | first %}
 
-    <!-- Gif (WebP) -->
+    <!-- Main image or clip. An .mp4 is shown as a silent looping video (like a gif), anything else as an image. -->
     {% if media_file %}
     <div class="project-media">
         {% if page.itch_url %}<a href="{{ page.itch_url }}" target="_blank" rel="noopener">{% endif %}
+        {% if media_file.extname == '.mp4' %}
+            <video src="{{ page.media | relative_url }}" autoplay muted loop playsinline preload="metadata" aria-label="{{ page.media_alt }}"></video>
+        {% else %}
             <img src="{{ page.media | relative_url }}" alt="{{ page.media_alt }}">
+        {% endif %}
         {% if page.itch_url %}</a>{% endif %}
     </div>
     {% endif %}
