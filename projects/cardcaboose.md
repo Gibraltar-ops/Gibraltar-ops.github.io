@@ -11,8 +11,8 @@ team:
 duration: "8 weeks, autumn 2026"
 platform: "PC (Steam, coming later)"
 blog_url: /blog/stupidly-stable-network-replication/
-media: /images/cardcaboose_gameplay.webp
-media_alt: Hand muppets playing cards around a table in a train cabin
+media: /images/CardCaboose1.png
+media_alt: First-person view at the card table in the train cabin, with two hand muppets holding their cards and the center pile between them
 ---
 
 ## About the Project

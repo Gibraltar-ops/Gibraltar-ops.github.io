@@ -872,6 +872,23 @@ a.logo {
     border-radius: 8px;
 }
 
+/* Side-by-side pair on project pages (uses the same .figure-pair markup as the blog) */
+.project-description figure {
+    margin: 1.5rem 0;
+}
+
+.project-description .figure-pair-media img {
+    width: 100%;
+    margin: 0;
+}
+
+.project-description figcaption {
+    text-align: center;
+    font-size: 0.9rem;
+    color: #999;
+    margin-top: 0.75rem;
+}
+
 /* --- Placeholder on start page cards until a thumbnail exists --- */
 .project-card-placeholder {
     height: 200px;
