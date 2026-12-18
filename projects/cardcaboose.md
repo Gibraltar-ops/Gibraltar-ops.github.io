@@ -28,3 +28,8 @@ Card Caboose is a 2-4 player multiplayer card game where you sit around a table 
 - Replicated the muppets' head movement and hooked up the voice chat to their morph targets, so the muppet talks when the player talks.
 - Worked with our artist Abbe Elf to get the code working on his meshes and control rigs, including the IK that made the characters look twisted and blocky.
 - Set up the code structure for the main menu and settings.
+
+<figure>
+  <video src="/images/cardcaboose_pupiltrack.mp4" autoplay muted loop playsinline preload="metadata" aria-label="Hand muppets at the card table turning their pupils toward the player who is talking"></video>
+  <figcaption>The muppets' pupils follow whoever speaks the loudest and the longest.</figcaption>
+</figure>
