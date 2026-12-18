@@ -29,17 +29,17 @@ Lastkaj 0 is a first-person puzzle game set in the veins of Portal. You play a d
 - Made footsteps that follow the animations, plus sound effects and volumes in MetaSounds that change based on what you're doing and where you are.
 - Hooked up the artists' VFX in the game.
 - Worked on the UI with a focus on readability, so you find the right thing fast without getting frustrated.
-- Tried to build a cable that pulls you back out of the containers. It ended up too buggy to work properly and was cut (more below).
+- Built a cable that pulls you back out of the containers. We ran out of time to get it into the final build, so it was cut (more below).
 
 ## Technical focus 1: The Procedural Cable System
 
-Although it ultimately didn't make the final vertical slice release, I spent significant development time architecting a functional procedural cable/tether system which was supposed to physically pull the player out of the levels instead of teleporting them. While the mechanics of it was fun and intuitive, it had to be cut from the final build due to time constraints.
+I spent a lot of time on a procedural cable that was supposed to physically pull the player back out of the levels, instead of just teleporting them out. It worked and was fun to use, but we didn't have time to get it into the final build of the vertical slice, so it was cut.
 
 {% comment %} Här vill jag ha in en gif på kabeln {% endcomment %}
 
 ## Technical focus 2: Interactive background in the main menu
 
-I collaborated with the teams graphical artists to create a moving background the main menu instead of a static picture. Here, I coded a water shader creating procedural waves in Unreals visual scripting language Blueprints. The results were very satisfying!
+Together with our artists I made a moving background for the main menu instead of a static picture. I wrote a water shader with procedural waves in Blueprints, Unreal's visual scripting. I'm really happy with how it turned out.
 
 ![The main menu background: a harbour wall at night with procedural waves in the water](/images/lastkaj0_water.webp)
 
