@@ -25,7 +25,7 @@ Card Caboose, implemented in Unreal Engine 5.7 with the C++ module, is a 2-4 pla
   <figcaption>The topology of a listen server, the host creates a server on their machine which both they and the clients connect to.</figcaption>
 </figure>
 
-<!-- TODO media: Här sätter jag in en gif på en översikt av spelet med flera muppar i bakgrunden och så att man kan även se korthanden samt center pile -->
+{% comment %} TODO media: Här sätter jag in en gif på en översikt av spelet med flera muppar i bakgrunden och så att man kan även se korthanden samt center pile {% endcomment %}
 
 Designing the network layer for the project required solving two competing demands at the same time. 
 
@@ -80,7 +80,7 @@ Critically, Unreal provides no cross-actor guarantee for ordering during propert
 
 Before committing to a custom hybrid model in Unreal C++, four established multiplayer architectures were evaluated against our game's constraints: 
 
-<!-- TODO media: Jämföresel table mellan tick-base snapshot sync, deterministic lockstep, pure event sourcing, websocket back och vårt spels hybrid -->
+{% comment %} TODO media: Jämföresel table mellan tick-base snapshot sync, deterministic lockstep, pure event sourcing, websocket back och vårt spels hybrid {% endcomment %}
 
 1. Tick-Based Snapshot Synchronization: Unreal's default architecture for shooters and action games. The server replicates actor transforms and states at a fixed tick rate while clients interpolate between snapshots. This is naturally self-healing against packet loss, however continuous ticking wastes bandwidth during idle turn deliberation. Also, raw state snapshots tell a client what the board looks like right now, not how it got there. This makes card-flight animations impossible without an accompanying event history.   
 2. Deterministic Lockstep: Mostly used in RTS games, where every client runs an identical simulation and exchanges only player input. The bandwidth usage is minimal, however lockstep requires bit-exact determinism across platforms and stalls every player whenever the slowest connection lags. Above all, lockstep is fundamentally incompatible with hidden-information card games: every client must hold the complete deck and opponent hand in local memory to simulate the game, making memory-reading cheats trivial.   
@@ -112,7 +112,7 @@ The Scoreboard is the gamestate and playerstate. They’re replicated actors vis
 
 The RPC Gateway exposes the gameplay-related RPCs for both the server and the targeted client RPCs. 
 
-<!-- TODO media: Här kan jag lägga in ett diagram för spelets C++ server only klasser, ägandeklienter, och sådana som är recplicerade över alla -->
+{% comment %} TODO media: Här kan jag lägga in ett diagram för spelets C++ server only klasser, ägandeklienter, och sådana som är recplicerade över alla {% endcomment %}
 
 ## Anti-Cheat with Replication Filtering
 

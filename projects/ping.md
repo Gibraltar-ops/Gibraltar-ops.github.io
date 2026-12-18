@@ -32,8 +32,7 @@ Ping is a first-person horror game for mobile where you make your way through a 
 
 ![Ping on a phone: the left touch circle moves you, the right one turns the camera](/images/ping_mobilecontrols.jpg)
 
-<!-- TODO: sections to fill in, then remove the comment markers around them.
-     (HTML comments are hidden on the page but visible in the page source.)
+{% comment %} TODO: fill in these sections, then remove the comment tags
 
 ## Code
 
@@ -46,4 +45,4 @@ A short description of what the snippet does and why it is interesting.
 ## What I learned
 
 One or two sentences: what you would do differently next time.
--->
+{% endcomment %}

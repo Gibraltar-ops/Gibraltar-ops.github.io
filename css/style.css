@@ -1,5 +1,4 @@
-﻿/* Fonts (self-hosted, SIL Open Font License, see fonts/LICENSES.txt).
-   font-display: swap shows the fallback font right away and swaps when the file has loaded. */
+﻿/* Fonts */
 @font-face { font-family: 'Chakra Petch';   font-weight: 500; font-style: normal; font-display: swap; src: url('../fonts/chakra-petch-500.woff2') format('woff2'); }
 @font-face { font-family: 'Chakra Petch';   font-weight: 700; font-style: normal; font-display: swap; src: url('../fonts/chakra-petch-700.woff2') format('woff2'); }
 @font-face { font-family: 'Inter';          font-weight: 400; font-style: normal; font-display: swap; src: url('../fonts/inter-400.woff2') format('woff2'); }
@@ -18,7 +17,7 @@
     --font-mono: 'JetBrains Mono', Consolas, 'Courier New', monospace;         /* code and technical labels */
 }
 
-/* Headings and other display text use the heading font */
+/* Heading font */
 h1, h2, h3,
 .logo,
 .nav-links a,
@@ -30,7 +29,7 @@ h1, h2, h3,
     font-family: var(--font-heading);
 }
 
-/* Technical labels and code use the mono font */
+/* Mono font */
 code, pre,
 .project-facts dt,
 .post-meta {
@@ -80,7 +79,7 @@ nav {
 }
 
 .nav-links a {
-    position: relative; /* anchor for the underline below */
+    position: relative;
     display: inline-block;
     padding: 0.25rem 0;
     color: var(--text-color);
@@ -88,7 +87,7 @@ nav {
     transition: color 0.3s ease;
 }
 
-/* Accent underline: hidden by default, grows in on hover and on the active link */
+/* Nav underline */
 .nav-links a::after {
     content: "";
     position: absolute;
@@ -110,7 +109,6 @@ nav {
     transform: scaleX(1);
 }
 
-/* Current page (set by Liquid) or section in view (set by js/nav.js) */
 .nav-links a.is-active {
     color: var(--accent-color);
     font-weight: 600;
@@ -120,14 +118,14 @@ nav {
     transform: scaleX(1);
 }
 
-/* --- Keyboard accessibility --- */
+/* Accessibility */
 
-/* Skip link: hidden above the viewport until it receives keyboard focus */
+/* Skip link */
 .skip-link {
     position: absolute;
     left: 1rem;
     top: -4rem;
-    z-index: 200; /* above the sticky header */
+    z-index: 200;
     padding: 0.5rem 1rem;
     background-color: var(--accent-color);
     color: #000;
@@ -140,8 +138,6 @@ nav {
     top: 1rem;
 }
 
-/* Clear focus ring for keyboard users (mouse clicks don't show it).
-   Accent blue on the dark background is 7.3:1, well above the 3:1 required. */
 a:focus-visible,
 button:focus-visible {
     outline: 2px solid var(--accent-color);
@@ -149,12 +145,10 @@ button:focus-visible {
     border-radius: 2px;
 }
 
-/* <main> gets focus from the skip link; no ring needed around the whole page */
 main:focus {
     outline: none;
 }
 
-/* Anchor jumps (/#skills etc.) stop below the sticky header instead of under it */
 html {
     scroll-padding-top: 5rem;
 }
@@ -194,7 +188,7 @@ h2 {
     margin-bottom: 0.5rem;
 }
 
-/* Subtitle under the name. A <p>, not a heading: it describes the h1 rather than starting a section */
+/* Subtitle */
 .hero-subtitle {
     font-weight: bold;
     font-size: 2rem;
@@ -265,7 +259,7 @@ h2 {
     border-radius: 8px;
 }
 
-/* Fact sheet grid: label above value, as many columns as fit */
+/* Fact sheet */
 .project-facts {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
@@ -276,14 +270,14 @@ h2 {
     font-size: 0.8rem;
     text-transform: uppercase;
     letter-spacing: 0.08em;
-    color: #999; /* 5.8:1 on the card background, passes AA */
+    color: #999;
 }
 
 .project-facts dd {
     font-weight: 600;
 }
 
-/* Team row: full width under the facts, label column + names. One line per discipline. */
+/* Team list */
 .project-team {
     display: grid;
     gap: 0.5rem;
@@ -304,15 +298,14 @@ h2 {
     font-size: 0.8rem;
     text-transform: uppercase;
     letter-spacing: 0.08em;
-    color: #999; /* 5.8:1 on the card background */
+    color: #999;
 }
 
 .project-team dd {
     font-weight: 600;
 }
 
-/* Links in the fact sheet and team row: a thin, faded underline set a bit below the text.
-   Still a non-colour cue that it is a link (WCAG 1.4.1), but much calmer than a full underline. */
+/* Fact sheet links */
 .project-facts dd a,
 .project-team dd a {
     color: var(--accent-color);
@@ -334,7 +327,7 @@ h2 {
     margin-top: 1.25rem;
 }
 
-/* Neutral secondary button for the GitHub link */
+/* GitHub button */
 .github-btn {
     display: inline-block;
     padding: 0.5rem 1rem;
@@ -353,8 +346,6 @@ h2 {
 
 .itch-btn {
     display: inline-block;
-    /* Darker shade of Itch.io's red (#fa5c5c): white text on #fa5c5c is only 3.1:1,
-       on #c93636 it is 5.2:1, which passes WCAG AA (4.5:1) */
     background-color: #c93636;
     color: #fff;
     padding: 0.5rem 1rem;
@@ -365,7 +356,7 @@ h2 {
 }
 
 .itch-btn:hover {
-    background-color: #a82c2c; /* 6.9:1 with white */
+    background-color: #a82c2c;
     transform: translateY(-2px);
 }
 
@@ -383,9 +374,7 @@ h2 {
     display: block;
 }
 
-/* --- About Me + Tools & Languages ---
-   Two columns: text on the left (wider), skills on the right. Left-aligned:
-   centred paragraphs and lists are harder to read because every line starts in a new place. */
+/* About + skills */
 .about-section {
     display: grid;
     grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
@@ -394,7 +383,7 @@ h2 {
 }
 
 .about-text p {
-    max-width: 65ch; /* comfortable line length for reading */
+    max-width: 65ch;
     font-size: 1.15rem;
     line-height: 1.8;
     color: #ccc;
@@ -425,7 +414,7 @@ h2 {
     font-size: 0.8rem;
     text-transform: uppercase;
     letter-spacing: 0.08em;
-    color: #999; /* 5.8:1 on the card background */
+    color: #999;
     font-weight: 400;
     margin-bottom: 0.4rem;
 }
@@ -437,7 +426,7 @@ h2 {
     gap: 0.5rem;
 }
 
-/* Each tool as a small tag */
+/* Skill tags */
 .skill-category li {
     padding: 0.25rem 0.75rem;
     border: 1px solid #3a3a3a;
@@ -470,12 +459,12 @@ h2 {
     text-decoration: underline;
 }
 
-/* --- Logo is now a link back to the start page --- */
+/* Logo */
 a.logo {
     text-decoration: none;
 }
 
-/* --- Project detail pages (classes used by _layouts/project.html) --- */
+/* Project pages */
 .project-detail-section {
     max-width: 900px;
 }
@@ -485,7 +474,6 @@ a.logo {
     line-height: 1.2;
 }
 
-/* Role under the project name (a <p>, see .hero-subtitle) */
 .project-role {
     font-weight: bold;
     font-size: 1.5rem;
@@ -506,8 +494,6 @@ a.logo {
     margin-bottom: 2rem;
 }
 
-/* Section headings on project pages are h2 (directly under the h1), styled smaller
-   than the big underlined h2 used on the start page */
 .project-description h2,
 .project-tweet h2 {
     display: block;
@@ -536,7 +522,7 @@ a.logo {
     color: #ccc;
 }
 
-/* --- Blog index --- */
+/* Blog */
 .post-list {
     list-style: none;
     display: flex;
@@ -559,7 +545,6 @@ a.logo {
     box-shadow: 0 10px 20px rgba(0,0,0,0.5);
 }
 
-/* Post titles in the list are h2 (under the page's h1), styled smaller than section h2s */
 .post-list-item h2 {
     display: block;
     font-size: 1.3rem;
@@ -568,7 +553,6 @@ a.logo {
     margin-bottom: 0.25rem;
 }
 
-/* h1 on sub-pages such as /blog/, same look as the section h2s on the start page */
 .page-title {
     margin-bottom: 2rem;
     font-size: 2.5rem;
@@ -581,9 +565,9 @@ a.logo {
     font-size: 0.95rem;
 }
 
-/* --- Blog post --- */
+/* Blog post */
 .post {
-    max-width: 760px; /* ~70 characters per line for long-form reading */
+    max-width: 760px;
     margin: 0 auto;
     padding: 4rem 2rem;
 }
@@ -665,11 +649,7 @@ a.logo {
     margin-top: 0.5rem;
 }
 
-/* Wide figure: diagrams and charts break out of the 696 px text column (up to 1000 px)
-   so the text inside them stays readable. The body text keeps its narrow column.
-   margin-left pulls the figure left by half of the extra width, which keeps it centred;
-   100vw - 4rem keeps a 2rem gap to each screen edge so it never causes sideways scrolling. */
-/* Browsers give <figure> 40 px side margins by default; use the full column instead. */
+/* Wide figures */
 .post-content figure {
     margin-left: 0;
     margin-right: 0;
@@ -686,7 +666,7 @@ a.logo {
     width: 100%;
 }
 
-/* Two clips side by side (left/right comparison), stacked on small screens */
+/* Side by side figures */
 .figure-pair-media {
     display: grid;
     grid-template-columns: 1fr 1fr;
@@ -709,7 +689,7 @@ a.logo {
     background-color: var(--card-bg);
 }
 
-/* Table of contents generated by kramdown ({:toc} gives the list id="markdown-toc") */
+/* Table of contents */
 #markdown-toc {
     background-color: var(--card-bg);
     border-radius: 8px;
@@ -726,7 +706,7 @@ a.logo {
     margin-bottom: 0.25rem;
 }
 
-/* Tables (e.g. architecture comparison) */
+/* Tables */
 .post-content table {
     width: 100%;
     border-collapse: collapse;
@@ -748,7 +728,7 @@ a.logo {
     color: var(--accent-color);
 }
 
-/* Inline code and code blocks */
+/* Code */
 .post-content code,
 .project-description code {
     font-family: var(--font-mono);
@@ -766,7 +746,7 @@ a.logo {
     padding: 1rem 1.25rem;
     overflow-x: auto;
     margin-bottom: 1.5rem;
-    font-size: 0.9rem; /* line-height is based on this, keeps code lines tight */
+    font-size: 0.9rem;
     line-height: 1.5;
 }
 
@@ -777,7 +757,7 @@ a.logo {
     font-size: 0.9rem;
 }
 
-/* Rouge syntax highlighting (dark) */
+/* Syntax highlighting */
 .highlight .c, .highlight .c1, .highlight .cm, .highlight .cs, .highlight .cp, .highlight .cpf { color: #6a9955; font-style: italic; } /* comments, preprocessor */
 .highlight .k, .highlight .kd, .highlight .kn, .highlight .kp, .highlight .kr, .highlight .kt, .highlight .kc { color: #569cd6; } /* keywords, types */
 .highlight .s, .highlight .s1, .highlight .s2, .highlight .sc, .highlight .se { color: #ce9178; } /* strings */
@@ -786,21 +766,16 @@ a.logo {
 .highlight .nc, .highlight .nn { color: #4ec9b0; } /* classes, namespaces */
 .highlight .o, .highlight .p { color: #d4d4d4; } /* operators, punctuation */
 .highlight .n, .highlight .nb, .highlight .nv { color: #9cdcfe; } /* names, variables */
-/* --- Small screens (phones) ---
-   WCAG 1.4.10 Reflow: all content must fit at 320 px width without sideways scrolling.
-   The nav wraps under the logo instead of running off-screen. */
+/* Mobile */
 @media (max-width: 600px) {
-    /* Side-by-side clips stack on top of each other */
     .figure-pair-media {
         grid-template-columns: 1fr;
     }
 
-    /* About + skills stack on top of each other */
     .about-section {
         grid-template-columns: 1fr;
     }
 
-    /* Team row: label above the names instead of beside them */
     .project-team > div {
         grid-template-columns: 1fr;
         gap: 0.1rem;
@@ -826,7 +801,6 @@ a.logo {
         font-size: 0.95rem;
     }
 
-    /* The header is taller when wrapped, so anchor jumps need more room */
     html {
         scroll-padding-top: 6.5rem;
     }
@@ -859,21 +833,20 @@ a.logo {
     }
 
     .project-grid {
-        grid-template-columns: 1fr; /* minmax(300px) would overflow below ~340 px */
+        grid-template-columns: 1fr;
     }
 }
 
-/* --- Images and clips inside project text --- */
+/* Project page media */
 .project-description img {
     display: block;
     max-width: 100%;
-    max-height: 560px;  /* tall (portrait) clips don't take over the page */
+    max-height: 560px;
     height: auto;
     margin: 1.5rem auto;
     border-radius: 8px;
 }
 
-/* Side-by-side pair on project pages (uses the same .figure-pair markup as the blog) */
 .project-description figure {
     margin: 1.5rem 0;
 }
@@ -881,7 +854,7 @@ a.logo {
 .project-description video {
     display: block;
     max-width: 100%;
-    max-height: 560px;  /* same cap as images, so portrait clips stay a sensible size */
+    max-height: 560px;
     height: auto;
     margin: 0 auto;
     border-radius: 8px;
@@ -899,20 +872,20 @@ a.logo {
     margin-top: 0.75rem;
 }
 
-/* --- Placeholder on start page cards until a thumbnail exists --- */
+/* Card placeholder */
 .project-card-placeholder {
     height: 200px;
     background-color: #262626;
     border-bottom: 1px solid #333;
 }
 
-/* --- Code: show operators exactly as typed (JetBrains Mono would turn >= into a ligature) --- */
+/* No ligatures in code */
 code, pre {
     font-variant-ligatures: none;
     font-feature-settings: "liga" 0, "calt" 0;
 }
 
-/* --- Data tables in posts: keep each value on one line, scroll sideways if the table is wider than the column --- */
+/* Wide tables scroll sideways */
 .post-content table {
     font-size: 0.85rem;
 }

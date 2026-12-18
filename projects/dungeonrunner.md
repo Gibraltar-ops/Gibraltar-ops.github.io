@@ -39,8 +39,7 @@ Dungeon Runner is a top-down 2D Sokoban runner. Every time you take a step, the 
   <figcaption>The same moment with and without the A* debug view. The highlighted tiles and the line show the path each enemy has worked out to reach the player.</figcaption>
 </figure>
 
-<!-- TODO: sections to fill in, then remove the comment markers around them.
-     (HTML comments are hidden on the page but visible in the page source.)
+{% comment %} TODO: fill in these sections, then remove the comment tags
 
 ## Technical focus: Title
 
@@ -57,4 +56,4 @@ A short description of what the snippet does and why it is interesting.
 ## What I learned
 
 One or two sentences: what you would do differently next time.
--->
+{% endcomment %}

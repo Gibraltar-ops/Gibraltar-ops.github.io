@@ -34,8 +34,7 @@ Tyrant is a 2D apocalyptic clicker where you play an alien creature floating abo
 
 ![The creature's crab arms stabbing down at a group of tanks](/images/tyrant_kebabarmIK.webp)
 
-<!-- TODO: sections to fill in, then remove the comment markers around them.
-     (HTML comments are hidden on the page but visible in the page source.)
+{% comment %} TODO: fill in these sections, then remove the comment tags
 
 ## Code
 
@@ -48,4 +47,4 @@ A short description of what the snippet does and why it is interesting.
 ## What I learned
 
 One or two sentences: what you would do differently next time.
--->
+{% endcomment %}

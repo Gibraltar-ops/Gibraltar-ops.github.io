@@ -1,10 +1,6 @@
 ---
 layout: default
 ---
-<!-- Blog post. The table of contents is placed in the post itself with:
-     * TOC
-     {:toc}
--->
 {% assign words = content | strip_html | number_of_words %}
 {% assign minutes = words | divided_by: 200 | plus: 1 %}
 <article class="post">

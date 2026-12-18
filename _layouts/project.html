@@ -1,7 +1,6 @@
 ---
 layout: default
 ---
-<!-- Project page. Facts come from the page's front matter, the text from its Markdown body. -->
 <section class="project-detail-section">
 
     <!-- Intro: Name and role -->
@@ -10,16 +9,9 @@ layout: default
         <p class="project-role">{{ page.role }}</p>
     </div>
 
-    <!-- Fact sheet: what a recruiter scans first. Each row only shows if the field is set in front matter. -->
+    <!-- Fact sheet -->
     <div class="project-meta">
-        {% comment %}
-            "team" can be written two ways in front matter:
-              team: "Solo"                         -> shown as a short fact in the grid
-              team:                                -> shown as its own full-width row, one line per group
-                Programmers: "Me, [Name](https://...)"
-                Artists: "[Name](https://...)"
-            jsonify turns a group list into text starting with "{", which is how the two are told apart.
-        {% endcomment %}
+        {% comment %} team is either a string or a list of groups {% endcomment %}
         {% assign team_json = page.team | jsonify %}
         {% assign team_is_groups = false %}
         {% if team_json contains '{' %}{% assign team_is_groups = true %}{% endif %}
@@ -35,7 +27,7 @@ layout: default
         </dl>
 
         {% if team_is_groups %}
-        <!-- Team: one row per discipline, names can be links (markdownify turns [Name](url) into <a>) -->
+        <!-- Team -->
         <dl class="project-team">
             {% for group in page.team %}
             <div>
@@ -54,14 +46,11 @@ layout: default
         {% endif %}
     </div>
 
-    {% comment %}
-        Images are only shown if the file actually exists in the site,
-        so a missing clip leaves no broken-image icon on the page.
-    {% endcomment %}
+    {% comment %} skip media files that don't exist yet {% endcomment %}
     {% assign media_file = site.static_files | where: "path", page.media | first %}
     {% assign highlight_file = site.static_files | where: "path", page.highlight.image | first %}
 
-    <!-- Main image or clip. An .mp4 is shown as a silent looping video (like a gif), anything else as an image. -->
+    <!-- Main media -->
     {% if media_file %}
     <div class="project-media">
         {% if page.itch_url %}<a href="{{ page.itch_url }}" target="_blank" rel="noopener">{% endif %}
@@ -74,7 +63,7 @@ layout: default
     </div>
     {% endif %}
 
-    <!-- Project text (the Markdown body of the page) -->
+    <!-- Project text -->
     <div class="project-description">
         {{ content }}
     </div>

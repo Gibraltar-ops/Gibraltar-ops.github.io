@@ -5,7 +5,7 @@ title: BLOONVR
 role: "Gameplay Programmer / Technical Artist"        
 engine: "Unity"                                          
 languages: HLSL, C#                                   
-project_type: "School project (Yrgo)"            # School project / Game jam / Solo project / Released
+project_type: "School project (Yrgo)"
 team:
   Programmers: "Me, [Niklas Fischer](https://github.com/sweFisch), [Otto Wendt](https://github.com/Hallon14), [Ludvig Orvegård](https://github.com/Orvegaard)"
 duration: "4 weeks, spring 2026"
@@ -92,8 +92,7 @@ float lightingFactor = saturate(accumulatedLighting / (totalDensity + 0.001));
 float3 baseCloudColor = lerp(ambientShadowColor, sunLitColor, lightingFactor);
 ```
 
-<!-- TODO: sections to fill in, then remove the comment markers around them.
-     (HTML comments are hidden on the page but visible in the page source.)
+{% comment %} TODO: fill in these sections, then remove the comment tags
 
 ## Technical focus: Clouds in HLSL
 
@@ -108,4 +107,4 @@ How you made the height feel real in VR (and how you avoided motion sickness, if
 ## What I learned
 
 One or two sentences: what you would do differently next time.
--->
+{% endcomment %}

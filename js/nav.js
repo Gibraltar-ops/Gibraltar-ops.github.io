@@ -1,18 +1,15 @@
-// Scrollspy for the start page: highlights the nav link of the section currently in view.
-// Loaded only on the start page (see _layouts/default.html).
+// Scrollspy for the start page
 (function () {
-    // Nav links that point to a section on the start page, e.g. "/#skills" or "#contact".
     const links = Array.from(document.querySelectorAll('.nav-links a'))
         .filter(link => link.hash && document.getElementById(link.hash.slice(1)));
 
-    // The matching sections, sorted in the order they appear on the page.
     const sections = links
         .map(link => document.getElementById(link.hash.slice(1)))
         .sort((a, b) => a.offsetTop - b.offsetTop);
 
     const header = document.querySelector('.main-header');
     let ticking = false;
-    let clickedId = null;    // section chosen by a nav click, wins until the jump is done
+    let clickedId = null; // set when a nav link is clicked
     let clickTimer = null;
 
     function setActive(id) {
@@ -30,16 +27,13 @@
     function update() {
         ticking = false;
 
-        // A nav link was just clicked: keep that link active while the page jumps.
-        // Needed for short sections at the bottom (About, Contact) that can never
-        // scroll far enough up to pass the line below.
+        // keep the clicked link active, short sections at the bottom never reach the line
         if (clickedId) {
             setActive(clickedId);
             return;
         }
 
-        // A section counts as "in view" once its top passes a line
-        // 30% down the visible area below the sticky header.
+        // 30% down from the header
         const line = window.scrollY + header.offsetHeight + window.innerHeight * 0.3;
         let current = null;
         for (const section of sections) {
@@ -51,8 +45,7 @@
         setActive(current);
     }
 
-    // Clicking a nav link marks it right away. The mark is released on the first
-    // scroll made by the user (wheel, touch or keys) after the jump has finished.
+    // release the clicked link on the next real scroll
     links.forEach(link => {
         link.addEventListener('click', () => {
             clickedId = link.hash.slice(1);
@@ -65,11 +58,10 @@
                 };
                 ['wheel', 'touchmove', 'keydown'].forEach(type =>
                     window.addEventListener(type, release, { once: true, passive: true }));
-            }, 600); // smooth jumps finish well within this time
+            }, 600);
         });
     });
 
-    // requestAnimationFrame keeps the work to at most once per frame while scrolling.
     window.addEventListener('scroll', () => {
         if (!ticking) {
             ticking = true;

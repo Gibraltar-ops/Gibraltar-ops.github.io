@@ -35,7 +35,7 @@ Lastkaj 0 is a first-person puzzle game set in the veins of Portal. You play a d
 
 Although it ultimately didn't make the final vertical slice release, I spent significant development time architecting a functional procedural cable/tether system which was supposed to physically pull the player out of the levels instead of teleporting them. While the mechanics of it was fun and intuitive, it had to be cut from the final build due to time constraints.
 
-<!-- Här vill jag ha in en gif på kabeln -->
+{% comment %} Här vill jag ha in en gif på kabeln {% endcomment %}
 
 ## Technical focus 2: Interactive background in the main menu
 
@@ -43,8 +43,7 @@ I collaborated with the teams graphical artists to create a moving background th
 
 ![The main menu background: a harbour wall at night with procedural waves in the water](/images/lastkaj0_water.webp)
 
-<!-- TODO: sections to fill in, then remove the comment markers around them.
-     (HTML comments are hidden on the page but visible in the page source.)
+{% comment %} TODO: fill in these sections, then remove the comment tags
 
 ## Code
 
@@ -57,4 +56,4 @@ A short description of what the snippet does and why it is interesting.
 ## What I learned
 
 One or two sentences: what you would do differently next time.
--->
+{% endcomment %}
